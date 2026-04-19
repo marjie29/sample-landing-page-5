@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Truck Relocation Australia</title>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#0f172a;
+color:white;
+}
+
+header{
+padding:20px;
+background:#020617;
+font-size:24px;
+font-weight:bold;
+}
+
+#map{
+height:500px;
+}
+
+.container{
+padding:30px;
+}
+
+.form-box{
+background:#020617;
+padding:25px;
+border-radius:10px;
+margin-top:20px;
+}
+
+input, select, textarea{
+width:100%;
+padding:12px;
+margin-top:8px;
+margin-bottom:15px;
+border-radius:6px;
+border:none;
+}
+
+button{
+background:#22c55e;
+color:white;
+padding:15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+width:100%;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Australia Truck Relocation
+</header>
+
+<div id="map"></div>
+
+<div class="container">
+
+<h2>Request Quote</h2>
+
+<div class="form-box">
+
+<form action="https://formsubmit.co/YOUR-EMAIL" method="POST">
+
+<label>Pickup Location</label>
+<input type="text" id="pickup" name="Pickup Location">
+
+<label>Dropoff Location</label>
+<input type="text" id="dropoff" name="Dropoff Location">
+
+<label>Vehicle Type</label>
+<select name="Vehicle Type">
+<option>Prime Mover</option>
+<option>B Double</option>
+<option>Trailer</option>
+<option>Rigid Truck</option>
+</select>
+
+<label>Length (meters)</label>
+<input type="text" name="Length">
+
+<label>Height</label>
+<input type="text" name="Height">
+
+<label>Weight</label>
+<input type="text" name="Weight">
+
+<label>Name</label>
+<input type="text" name="Name">
+
+<label>Email</label>
+<input type="email" name="Email">
+
+<label>Phone</label>
+<input type="text" name="Phone">
+
+<button>Get Quote</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([-25.2744, 133.7751], 4);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+}).addTo(map);
+
+var pickupMarker, dropoffMarker;
+
+map.on('click', function(e){
+
+if(!pickupMarker){
+pickupMarker = L.marker(e.latlng).addTo(map)
+document.getElementById('pickup').value = e.latlng.lat + "," + e.latlng.lng
+}
+
+else if(!dropoffMarker){
+dropoffMarker = L.marker(e.latlng).addTo(map)
+document.getElementById('dropoff').value = e.latlng.lat + "," + e.latlng.lng
+
+var latlngs = [
+pickupMarker.getLatLng(),
+dropoffMarker.getLatLng()
+]
+
+var polyline = L.polyline(latlngs).addTo(map)
+
+}
+
+})
+
+</script>
+
+</body>
+</html>
